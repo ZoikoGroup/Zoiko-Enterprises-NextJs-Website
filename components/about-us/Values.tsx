@@ -1,3 +1,5 @@
+import Photo from "@/components/ui/Photo";
+
 const values = [
   ["Consumer relevance", "Listen carefully and solve a clear, practical need."],
   ["Integrity", "Make only statements we can support."],
@@ -9,14 +11,17 @@ const values = [
 
 export default function Values() {
   return (
-    <section className="bg-saffron-light text-navy-deep" aria-labelledby="values-title">
-      <div className="wrap section grid gap-12 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-20">
-        <h2 id="values-title" data-reveal>Our values, in behavior</h2>
-        <dl className="grid gap-x-12 sm:grid-cols-2">
-          {values.map(([t, d]) => (
-            <div key={t} data-reveal className="border-t border-navy-deep/35 py-6">
-              <dt className="text-[1.375rem] leading-tight font-semibold tracking-[-0.02em]">{t}</dt>
-              <dd className="mt-2">{d}</dd>
+    <section className="on-dark grid bg-emerald text-white lg:grid-cols-[5fr_7fr]" aria-labelledby="values-title">
+      <div data-reveal="mask" className="photo-frame relative h-[clamp(320px,80vw,560px)] overflow-hidden lg:h-auto lg:min-h-[643px]">
+        <Photo folder="about-us" name="developer-at-window-desk" alt="Developer working at a desk beside a window" className="photo-zoom absolute inset-0" />
+      </div>
+      <div className="px-5 py-16 sm:px-10 lg:max-w-[860px] lg:self-center lg:px-[clamp(40px,5vw,72px)] lg:py-20">
+        <h2 id="values-title" data-reveal>Values you should see in our work</h2>
+        <dl className="mt-9 grid gap-x-10 gap-y-7 sm:grid-cols-2">
+          {values.map(([t, d], i) => (
+            <div key={t} data-reveal="line" style={{ "--i": i } as React.CSSProperties} className="line-top pt-5">
+              <dt className="font-menu text-[1.3125rem] leading-snug font-bold">{t}</dt>
+              <dd className="mt-1.5">{d}</dd>
             </div>
           ))}
         </dl>

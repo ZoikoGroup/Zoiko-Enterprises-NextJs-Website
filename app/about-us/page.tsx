@@ -7,12 +7,11 @@ import Hero from "@/components/about-us/Hero";
 import IndiaAsia from "@/components/about-us/IndiaAsia";
 import OperatingModel from "@/components/about-us/OperatingModel";
 import Problems from "@/components/about-us/Problems";
+import SectionNav from "@/components/about-us/SectionNav";
 import Values from "@/components/about-us/Values";
 import WhatWeDo from "@/components/about-us/WhatWeDo";
 import WhoWeAre from "@/components/about-us/WhoWeAre";
 import WorkWithUs from "@/components/about-us/WorkWithUs";
-import Leadership from "@/components/about-us/Leadership";
-import NextStep from "@/components/ui/NextStep";
 import { canonical, siteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -34,19 +33,18 @@ export default function AboutUsPage() {
     <>
       {siteUrl && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs) }} />}
       <Hero />
+      <SectionNav />
       <WhoWeAre />
       <Foundations />
       <Problems />
       <Differentiators />
-      <Values />
       <OperatingModel />
+      <Values />
       <WhatWeDo />
       <Governance />
-      <Leadership />
       <IndiaAsia />
       <WorkWithUs />
       <CompanyFaq />
-      <NextStep title="Build with us." primary={{ label: "Discover Our Businesses", href: "/businesses/" }} secondary={{ label: "Contact Zoiko Enterprises", href: "/contact/" }} />
     </>
   );
 }

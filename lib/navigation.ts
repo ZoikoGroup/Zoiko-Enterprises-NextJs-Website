@@ -150,7 +150,6 @@ export const footerColumns: { heading: string; links: NavLink[] }[] = [
     { label: "Our Story", href: "/about-us/#our-story" },
     { label: "Purpose, Vision & Mission", href: "/about-us/#purpose" },
     { label: "Our Differentiators", href: "/about-us/#differentiators" },
-    { label: "Leadership", href: "/about-us/#leadership" },
     { label: "Group Alignment", href: "/about-us/#group-alignment" },
     { label: "Governance & Ethics", href: "/about-us/#governance" },
     { label: "Careers", href: "/careers/" },
