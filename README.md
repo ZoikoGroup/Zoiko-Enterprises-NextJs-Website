@@ -17,6 +17,7 @@ npm start        # serves /out
 - `components/ui`: shared pieces
 - `lib/`: all content data (brands, businesses, navigation, FAQs, corporate facts)
 - `public/images`: artwork in several WebP sizes, listed in `lib/artwork.ts`
+- `public/home`, `public/about-us`: original photos. `npm run images` compresses them to WebP in `public/images`; it also runs before `dev` and `build`
 
 ## Before launch
 

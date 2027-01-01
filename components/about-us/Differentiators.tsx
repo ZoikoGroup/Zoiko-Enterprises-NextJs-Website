@@ -1,26 +1,32 @@
+import Photo from "@/components/ui/Photo";
+
 const items = [
-  ["India-first insight, Asia-ready", "Local market understanding combined with internationally informed product and digital thinking."],
-  ["Integrated product and digital execution", "One business thesis bridges consumer products and modern operating tools."],
-  ["Distinct brands", "Beauty, cleansing, nutrition and food propositions are explicitly separated."],
-  ["Qualified partnerships", "Qualified partners can take part across manufacturing, supply, distribution and alliances."],
-  ["Evidence before promotion", "A commitment to verifiable corporate, product, regulatory and quality claims."],
-  ["Group ecosystem perspective", "Potential access to group expertise, without implying every group company is an India branch."],
+  { photo: "night-market-skyline", title: "India-first, Asia-ready", body: "Local market understanding combined with internationally informed product and digital thinking." },
+  { photo: "software-interface-on-dark-screen", title: "Brand and digital together", body: "One business approach that joins consumer products with modern operating tools." },
+  { photo: "dried-fruit-slices", title: "Distinct brands", body: "Beauty, cleansing, nutrition and food propositions are kept clearly separate." },
+  { photo: "forklift-loading-pallet-wide", title: "Qualified partnerships", body: "Qualified partners can take part across manufacturing, supply, distribution and alliances." },
+  { photo: "developer-typing-at-desk", title: "Evidence before promotion", body: "A commitment to verifiable corporate, product, regulatory and quality claims." },
+  { photo: "glass-office-towers", title: "Group ecosystem perspective", body: "Potential access to Group expertise, without presenting every Group company as an India branch." },
 ];
 
 export default function Differentiators() {
   return (
-    <section id="differentiators" className="section" aria-labelledby="diff-title">
+    <section id="differentiators" className="section on-dark bg-navy text-white" aria-labelledby="diff-title">
       <div className="wrap">
         <div data-reveal>
-          <h2 id="diff-title" className="max-w-[20ch]">A differentiated model, designed for accountability.</h2>
-          <p className="lede mt-5">These are deliberate operating commitments. We will let evidence and reliable delivery prove them.</p>
+          <p className="eyebrow">Why Zoiko Enterprises</p>
+          <h2 id="diff-title">A differentiated model, designed for accountability.</h2>
+          <p className="lede mt-4 max-w-[64ch]">These are commitments about how we work. We will support each one with evidence as our work progresses.</p>
         </div>
-        <ol className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {items.map(([t, d], i) => (
-            <li key={t} data-reveal style={{ "--i": i % 3 } as React.CSSProperties} className="z-fill group flex flex-col rounded-card bg-mist p-7 transition-colors duration-700 ease-smooth hover:text-white lg:min-h-[270px]">
-              <span className="z-cut grid h-8 w-16 place-items-center bg-saffron-light font-bold text-navy-deep">{i + 1}</span>
-              <h3 className="mt-10 text-[1.375rem] lg:mt-auto">{t}</h3>
-              <p className="mt-2.5 text-slate transition-colors duration-700 ease-smooth group-hover:text-[#dbe8ee]">{d}</p>
+        <ol className="mt-11 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {items.map((it, i) => (
+            <li key={it.title} data-reveal="mask" style={{ "--i": i % 3 } as React.CSSProperties} className="photo-frame overflow-hidden rounded-[20px] bg-[#062b41]">
+              <div className="aspect-[424/200] overflow-hidden"><Photo folder="about-us" name={it.photo} className="photo-zoom" /></div>
+              <div className="relative px-[26px] pt-11 pb-8">
+                <span className="absolute -top-[26px] left-[26px] grid size-[52px] place-items-center rounded-[14px] bg-saffron-light font-menu text-[1.5rem] leading-none font-extrabold text-navy-deep">{i + 1}</span>
+                <h3 className="text-[1.375rem]">{it.title}</h3>
+                <p className="mt-2 text-[#d5e3ea]">{it.body}</p>
+              </div>
             </li>
           ))}
         </ol>

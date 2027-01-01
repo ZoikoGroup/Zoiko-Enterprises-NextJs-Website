@@ -1,6 +1,6 @@
 import { stages } from "@/lib/operations";
 
-/** Six-stage operating model with its evidence gates. Shared by About Us and Operations. */
+/** Six-stage operating model with its evidence gates, for the Operations page. */
 export default function StageList() {
   return (
     <ol className="grid lg:grid-cols-3 lg:gap-x-5 lg:gap-y-5">
